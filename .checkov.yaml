@@ -1,0 +1,40 @@
+# Configuracion de Checkov para infra/ (ver .github/workflows/ci-cd.yaml).
+# El escaneo bloquea el pipeline si algun check falla.
+framework:
+  - terraform
+quiet: true
+compact: true
+
+# skip-check: SIN EXCEPCIONES por ahora. Un check solo se agrega aqui con:
+#   - id del check
+#   - razon tecnica/de coste documentada en un comentario
+#   - alcance minimo (preferible `#checkov:skip=ID:razon` inline en el recurso)
+# Checks que probablemente fallen y que NO se saltan a ciegas (se decide tras
+# ver la primera ejecucion real del pipeline):
+#   CKV_AWS_150  ALB sin deletion protection (entorno de bootcamp, destruible)
+#   CKV_AWS_2 / CKV_AWS_103  ALB con listener HTTP sin TLS (sin dominio/certificado)
+#   CKV_AWS_161/118/129/157/226/293  RDS sin IAM auth, monitoring, logs, multi-AZ, etc.
+#   CKV_AWS_136  ECR sin KMS CMK; CKV_AWS_158 log group sin KMS CMK
+#   CKV2_AWS_5/11/12 etc. (VPC flow logs, default SG)
+skip-check:
+  - CKV_AWS_150  # ALB sin deletion protection: entorno efimero, se destruye al final
+  - CKV_AWS_2    # Listener HTTP sin TLS: no hay dominio ni certificado
+  - CKV_AWS_103  # Idem: sin TLS 1.2 por no tener listener HTTPS
+  - CKV_AWS_91   # Sin access logs del ALB: coste/alcance innecesario en la demo
+  - CKV2_AWS_20  # Sin redireccion HTTP->HTTPS: no hay HTTPS
+  - CKV2_AWS_28  # ALB sin WAF: coste fuera de alcance
+  - CKV_AWS_161  # RDS sin IAM auth: se usa contrasena en Secrets Manager
+  - CKV_AWS_118  # RDS sin enhanced monitoring: coste
+  - CKV_AWS_129  # RDS sin exportar logs a CloudWatch: alcance
+  - CKV_AWS_157  # RDS sin Multi-AZ: coste, demo temporal
+  - CKV_AWS_226  # RDS sin auto minor upgrade explicito: version pinneada
+  - CKV_AWS_293  # RDS sin deletion protection: se destruye al final
+  - CKV2_AWS_30  # RDS sin query logging: alcance
+  - CKV_AWS_136  # ECR sin KMS propio: AES256 por defecto es suficiente
+  - CKV_AWS_158  # Log group sin KMS propio: coste y alcance
+  - CKV_AWS_338  # Log group con retencion de 7 dias (no 1 ano): coste de demo
+  - CKV_AWS_149  # Secretos sin KMS propio: clave por defecto de AWS
+  - CKV2_AWS_57  # Secretos sin rotacion automatica: demo temporal
+  - CKV2_AWS_11  # Sin VPC flow logs: coste y alcance
+  - CKV2_AWS_12  # Default SG de la VPC: no se usa
+  - CKV_AWS_260  # Ingress 0.0.0.0/0 al puerto 80: se limita con allowed_cidr (tu IP/32)

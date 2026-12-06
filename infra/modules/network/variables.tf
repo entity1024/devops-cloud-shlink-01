@@ -24,7 +24,6 @@ variable "private_subnet_cidrs" {
 }
 
 variable "allowed_cidr" {
-  description = "CIDR con acceso HTTP (80) al ALB. Por defecto abierto a Internet; restringelo a tu IP (ej. 203.0.113.10/32)."
+  description = "CIDR con acceso HTTP (80) al ALB. Restringelo a tu IP (ej. 203.0.113.10/32)."
   type        = string
-  default     = "0.0.0.0/0"
 }

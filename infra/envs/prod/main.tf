@@ -33,6 +33,22 @@ module "compute" {
   db_name                      = module.database.database_name
   db_user                      = nonsensitive(module.database.database_username)
   database_password_secret_arn = module.database.database_password_secret_arn
+}
 
-  depends_on = [module.network, module.database]
+module "observability" {
+  source = "../../modules/observability"
+
+  project_name            = "shlink"
+  alb_arn_suffix          = module.compute.alb_arn_suffix
+  target_group_arn_suffix = module.compute.target_group_arn_suffix
+  ecs_cluster_name        = module.compute.ecs_cluster_name
+  ecs_service_name        = module.compute.ecs_service_name
+  log_group_name          = module.compute.log_group_name
+  # El modulo database no expone el identifier; es "<project_name>-postgres".
+  db_instance_identifier = "shlink-postgres"
+
+  alert_email             = var.alert_email
+  slo_availability_target = var.slo_availability_target
+  slo_latency_p95_seconds = var.slo_latency_p95_seconds
+  slo_window_days         = var.slo_window_days
 }
