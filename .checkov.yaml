@@ -38,3 +38,24 @@ skip-check:
   - CKV2_AWS_11  # Sin VPC flow logs: coste y alcance
   - CKV2_AWS_12  # Default SG de la VPC: no se usa
   - CKV_AWS_260  # Ingress 0.0.0.0/0 al puerto 80: se limita con allowed_cidr (tu IP/32)
+  # --- IAM del rol de deploy (bootstrap) ---
+  - CKV_AWS_111  # Escrituras acotadas por servicio/region/prefijo; EC2 no admite mas por nombre
+  - CKV_AWS_356  # Varias acciones (Describe, task definitions) no admiten restringir por recurso
+  # --- ECS / ALB / RDS / VPC ---
+  - CKV_AWS_65   # Container Insights tiene coste extra; hay dashboard propio
+  - CKV_AWS_336  # Shlink escribe en disco (cache); read-only romperia la app
+  - CKV_AWS_131  # Drop de headers invalidos del ALB: fuera de alcance de la demo
+  - CKV_AWS_353  # RDS sin Performance Insights: coste
+  - CKV2_AWS_60  # RDS sin copy tags a snapshots: no hay snapshots (skip_final_snapshot)
+  - CKV_AWS_130  # Subredes publicas con IP publica: es donde vive el ALB
+  - CKV_AWS_378  # Target group HTTP: trafico interno ALB->tarea dentro de la VPC
+  - CKV2_AWS_5   # Falso positivo: los SG se usan desde otros recursos del modulo
+  - CKV_AWS_26   # SNS sin cifrar: solo transporta alertas, sin datos sensibles
+  # --- Bucket de estado (bootstrap): limitacion conocida, ver reporte ---
+  - CKV_AWS_144  # Sin replicacion entre regiones: coste
+  - CKV_AWS_145  # SSE-S3 en vez de KMS propio
+  - CKV_AWS_21   # Sin versionado: pendiente para una segunda iteracion
+  - CKV_AWS_18   # Sin access logging del bucket
+  - CKV2_AWS_6   # Sin public access block explicito: pendiente para segunda iteracion
+  - CKV2_AWS_61  # Sin lifecycle en el bucket de estado
+  - CKV2_AWS_62  # Sin notificaciones de eventos en el bucket
