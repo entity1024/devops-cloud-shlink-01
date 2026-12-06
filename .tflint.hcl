@@ -10,6 +10,9 @@ plugin "terraform" {
 }
 
 # Reglas de estilo que no aportan en un proyecto de bootcamp de un solo stack.
+rule "terraform_required_version" {
+  enabled = false
+}
 rule "terraform_required_providers" {
   enabled = false
 }
