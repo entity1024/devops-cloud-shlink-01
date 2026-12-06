@@ -1,0 +1,38 @@
+# --- Secretos y variables locales ---
+.env
+*.env
+!.env.example
+
+# --- Terraform ---
+# Providers descargados (se regeneran con terraform init)
+**/.terraform/
+# State local: contiene datos sensibles en texto plano
+*.tfstate
+*.tfstate.*
+# Logs de crash
+crash.log
+crash.*.log
+# Valores de variables (pueden contener secretos)
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+# Overrides locales
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+# Planes guardados (pueden contener secretos)
+*.tfplan
+tfplan
+# Config del CLI
+.terraformrc
+terraform.rc
+
+# NOTA: .terraform.lock.hcl SÍ se versiona (fija versiones de providers)
+
+# --- Sistema operativo / editores ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
