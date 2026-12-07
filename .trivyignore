@@ -1,0 +1,10 @@
+# Excepciones de Trivy (escaneo de la imagen shlinkio/shlink en ci-cd.yaml).
+#
+# REGLA: cada excepcion (CVE-XXXX-YYYY) necesita una razon documentada en el
+# comentario de la linea anterior: por que no es explotable aqui, quien la
+# aprobo, fecha y fecha de revision/caducidad. Sin razon, no se acepta en PR.
+# Formato recomendado:
+#   # Razon: <por que no aplica> | Aprobo: <quien> | Revisar antes de: <YYYY-MM-DD>
+#   CVE-XXXX-YYYY
+#
+# Estado actual: SIN excepciones (el escaneo falla ante HIGH/CRITICAL).

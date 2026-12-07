@@ -11,8 +11,31 @@ variable "container_image" {
   default     = "5.1.9"
 }
 
+variable "alert_email" {
+  description = "Email para las alertas de CloudWatch (SNS). Vacio = sin suscripcion. No lo commitees: usa -var o TF_VAR_alert_email."
+  type        = string
+  default     = ""
+}
+
+variable "slo_availability_target" {
+  description = "SLO de disponibilidad en % (error budget = 100 - valor)."
+  type        = number
+  default     = 99.5
+}
+
+variable "slo_latency_p95_seconds" {
+  description = "SLO de latencia: p95 de TargetResponseTime en segundos."
+  type        = number
+  default     = 0.5
+}
+
+variable "slo_window_days" {
+  description = "Ventana del SLO en dias (informativa)."
+  type        = number
+  default     = 30
+}
+
 variable "allowed_cidr" {
   description = "CIDR con acceso HTTP al ALB. Restringelo a tu IP (ej. 203.0.113.10/32)."
   type        = string
-  default     = "0.0.0.0/0"
 }
