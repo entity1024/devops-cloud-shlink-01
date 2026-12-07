@@ -12,4 +12,13 @@
 
 # Revisar antes de: 2027-01-07
 
-CVE-2026-78661
+# CVE-2026-78661 (HIGH): DoS por HTML malformado en golang.org/x/net/html.
+# Donde: golang.org/x/net v0.60.0 (corregido en v0.62.0), dentro del binario
+# /etc/shlink/bin/rr (RoadRunner) de la imagen shlinkio/shlink:5.1.9.
+# Por que se acepta: imagen oficial, despliegue temporal del laboratorio con
+# destroy posterior, y ALB restringido por Security Group a ALLOWED_CIDR.
+# Probablemente Shlink no parsea HTML no confiable con ese paquete, pero NO
+# esta verificado; el riesgo se acepta sin esa confirmacion.
+# La excepcion caduca sola el 2027-03-06 (exp). Revisar antes de esa fecha si
+# existe una imagen de Shlink con RoadRunner/x-net actualizado.
+CVE-2026-78661 exp:2027-03-06
