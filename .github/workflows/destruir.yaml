@@ -102,15 +102,17 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           if [ -n "${orphans}" ]; then
-            echo "::warning::Quedan recursos con tag Project=Shlink-DevOps tras el destroy. Revisar y borrar a mano."
+            echo "::warning::La API de tags (resourcegroupstaggingapi) es de consistencia eventual y puede listar recursos ya borrados. Comprobar con describe-* si quedan de verdad. NO es un fallo del destroy."
             {
               echo
               echo "### POSIBLES HUERFANOS"
+              echo
+              echo "Puede ser un falso positivo: la API de tags es de consistencia eventual y tarda en dejar de listar recursos ya borrados. Comprobar con describe-*."
               echo '```'
               printf '%s\n' "${orphans}"
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
             printf '%s\n' "${orphans}"
-            exit 1
+          else
+            echo "Sin recursos huerfanos."
           fi
-          echo "Sin recursos huerfanos."
